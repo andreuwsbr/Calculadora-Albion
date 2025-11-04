@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora de Desconto Automática</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <div class="container">
+        <h1>📉 Calculadora de Desconto</h1>
+
+        <label for="valor_inicial">Valor Inicial (R$):</label>
+        <input 
+            type="text" 
+            id="valor_inicial" 
+            value="1000,00" 
+            inputmode="numeric" 
+            onkeyup="mascaraMoeda(this); calcularEExibir();"
+            onchange="calcularEExibir();"
+        >
+
+        <label for="percentual">Percentual de Desconto (%):</label>
+        <input 
+            type="number" 
+            id="percentual" 
+            value="15" 
+            min="0" 
+            max="100" 
+            oninput="calcularEExibir()"
+        >
+
+        <div class="resultado-box">
+            <p>Você economizou:</p>
+            <p id="valor_desconto_display"></p>
+            <hr style="border: none; border-top: 1px solid #ccc; margin: 10px 0;">
+            <p>Valor Final a Pagar:</p>
+            <p id="valor_final"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
